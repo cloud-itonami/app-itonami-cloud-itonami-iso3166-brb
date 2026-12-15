@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-brb
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.brbmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-brb")
+  (:iri-base "https://itonami.cloud/ns/brb-market-entry-compliance#")
+
+  (class :brb-market-entry-compliance/MarketEntryApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:brb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brb-market-entry-compliance/entityId)
+    (:required [:brb-market-entry-compliance/entityId :brb-market-entry-compliance/applicantName :brb-market-entry-compliance/submissionTimestamp :brb-market-entry-compliance/reviewStatus :brb-market-entry-compliance/complianceScore :brb-market-entry-compliance/isProvisionallyApproved :brb-market-entry-compliance/tenderId :brb-market-entry-compliance/provisionId :brb-market-entry-compliance/phaseId])
+    (:invariant "A market entry application cannot reach disposition until all non-blocking phases have completed and all blocking phases are resolved.")
+    (:meaning "Orchestrates the multi-phase compliance workflow for market entry applications, enforcing statute and registry checks in sequence."))
+
+  (class :brb-market-entry-compliance/CompanyRegistryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:brb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brb-market-entry-compliance/entityId)
+    (:required [:brb-market-entry-compliance/entityId :brb-market-entry-compliance/registeredName :brb-market-entry-compliance/incorporationDate :brb-market-entry-compliance/goodStanding :brb-market-entry-compliance/parishCode :brb-market-entry-compliance/annualFilingDue :brb-market-entry-compliance/entryId])
+    (:invariant "Every StatuteProvision must have a non-empty sourceUrl and a retrievedAt timestamp; no provision may exist without both.")
+    (:meaning "Ensures every statute provision carries a verified source URL and retrieval timestamp, mirroring the statute.facts discipline."))
+
+  (class :brb-market-entry-compliance/ProcurementTender
+    (:extends [:kotoba/Resource])
+    (:implements [:brb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brb-market-entry-compliance/tenderId)
+    (:required [:brb-market-entry-compliance/tenderId :brb-market-entry-compliance/tenderTitle :brb-market-entry-compliance/issuingAuthority :brb-market-entry-compliance/publicationDate :brb-market-entry-compliance/estimatedValue :brb-market-entry-compliance/isOpenForBidding])
+    (:invariant "Every CultureCatalogEntry must cite a source URL that was actually fetched and read on retrievedAt; entries without spec-basis must never be")
+    (:meaning "Enforces the same provenance discipline as statute and compliance catalogs for culture catalog entries."))
+
+  (class :brb-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:brb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brb-market-entry-compliance/provisionId)
+    (:required [:brb-market-entry-compliance/provisionId :brb-market-entry-compliance/statuteTitle :brb-market-entry-compliance/sectionNumber :brb-market-entry-compliance/effectiveDate :brb-market-entry-compliance/sourceUrl :brb-market-entry-compliance/retrievedAt])
+    (:invariant "A MarketEntryApplication cannot be approved if its linked CompanyRegistryRecord shows goodStanding as false.")
+    (:meaning "Maintains consistency between company registry records and their associated market entry applications."))
+
+  (class :brb-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:brb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brb-market-entry-compliance/entryId)
+    (:required [:brb-market-entry-compliance/entryId :brb-market-entry-compliance/category :brb-market-entry-compliance/name :brb-market-entry-compliance/summary :brb-market-entry-compliance/sourceUrl :brb-market-entry-compliance/retrievedAt])
+    (:invariant "If a ComplianceGovernorPhase has isBlocking true and completedAt is null, no subsequent phase for the same application may have a non-null s")
+    (:meaning "Guarantees that blocking phases prevent downstream progression until explicitly resolved."))
+
+  (class :brb-market-entry-compliance/ComplianceGovernorPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:brb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brb-market-entry-compliance/phaseId)
+    (:required [:brb-market-entry-compliance/phaseId :brb-market-entry-compliance/phaseName :brb-market-entry-compliance/startedAt :brb-market-entry-compliance/completedAt :brb-market-entry-compliance/isBlocking :brb-market-entry-compliance/retryCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A phase in the market-entry compliance governor workflow, tracking progression through registry, statute, and procurement validation stages."))
+
+  (relation :brb-market-entry-compliance/applicationForRegistry
+    (:from :brb-market-entry-compliance/MarketEntryApplication)
+    (:to :brb-market-entry-compliance/CompanyRegistryRecord)
+    (:foreign-key :brb-market-entry-compliance/entityId))
+
+  (relation :brb-market-entry-compliance/tenderRequiresCompliance
+    (:from :brb-market-entry-compliance/ProcurementTender)
+    (:to :brb-market-entry-compliance/MarketEntryApplication)
+    (:foreign-key :brb-market-entry-compliance/tenderId))
+
+  (relation :brb-market-entry-compliance/statuteGovernsApplication
+    (:from :brb-market-entry-compliance/StatuteProvision)
+    (:to :brb-market-entry-compliance/MarketEntryApplication)
+    (:foreign-key :brb-market-entry-compliance/provisionId))
+
+  (relation :brb-market-entry-compliance/phaseTracksApplication
+    (:from :brb-market-entry-compliance/ComplianceGovernorPhase)
+    (:to :brb-market-entry-compliance/MarketEntryApplication)
+    (:foreign-key :brb-market-entry-compliance/phaseId))
+
+  (relation :brb-market-entry-compliance/catalogInformsRegistry
+    (:from :brb-market-entry-compliance/CultureCatalogEntry)
+    (:to :brb-market-entry-compliance/CompanyRegistryRecord)
+    (:foreign-key :brb-market-entry-compliance/entryId))
+
+  (action :brb-market-entry-compliance/submit-market-entry-application
+    (:target :brb-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market entry application record and initiates the compliance governor workflow for the applicant entity."))
+
+  (action :brb-market-entry-compliance/verify-company-registry-standing
+    (:target :brb-market-entry-compliance/CompanyRegistryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-checks the good standing status of a company registry record against the latest registry filings and updates the record accordingly."))
+
+  (action :brb-market-entry-compliance/evaluate-tender-eligibility
+    (:target :brb-market-entry-compliance/ProcurementTender)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assesses whether a linked market entry application meets the eligibility criteria defined for the procurement tender."))
+
+  (action :brb-market-entry-compliance/advance-compliance-phase
+    (:target :brb-market-entry-compliance/ComplianceGovernorPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the compliance governor phase to the next stage, validating that all blocking conditions from the current phase are satisfied."))
+
+  (action :brb-market-entry-compliance/register-culture-catalog-entry
+    (:target :brb-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new entry to the Barbados national regional-culture catalog, requiring a verified source URL and retrieval timestamp."))
+
+)
