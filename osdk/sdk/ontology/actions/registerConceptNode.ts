@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitMarketEntryApplication {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    applicantName: {
-      displayName: 'ApplicantName';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    complianceScore: {
-      displayName: 'ComplianceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,12 +47,6 @@ export namespace submitMarketEntryApplication {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,38 +59,32 @@ export namespace submitMarketEntryApplication {
       nullable: false;
       type: 'string';
     };
-    isProvisionallyApproved: {
-      displayName: 'IsProvisionallyApproved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    phaseId: {
-      displayName: 'PhaseId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    provisionId: {
-      displayName: 'ProvisionId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    reviewStatus: {
-      displayName: 'ReviewStatus';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    submissionTimestamp: {
-      displayName: 'SubmissionTimestamp';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    tenderId: {
-      displayName: 'TenderId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -104,34 +104,34 @@ export namespace submitMarketEntryApplication {
   };
 
   /**
-   * Creates a new market entry application record and initiates the compliance governor workflow for the applicant entity.
+   * Deterministically register a ISO3166-BRB concept node from the official codebook.
    */
   export interface Params {
-    readonly applicantName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly complianceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isProvisionallyApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly phaseId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly provisionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submissionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly tenderId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +141,71 @@ export namespace submitMarketEntryApplication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new market entry application record and initiates the compliance governor workflow for the applicant entity.
+     * Deterministically register a ISO3166-BRB concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitMarketEntryApplication.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitMarketEntryApplication.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new market entry application record and initiates the compliance governor workflow for the applicant entity.
+ * Deterministically register a ISO3166-BRB concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} applicantName
- * @param {ActionParam.PrimitiveType<"double">} [complianceScore]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isProvisionallyApproved]
- * @param {ActionParam.PrimitiveType<"string">} [phaseId]
- * @param {ActionParam.PrimitiveType<"string">} [provisionId]
- * @param {ActionParam.PrimitiveType<"string">} reviewStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} submissionTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [tenderId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface submitMarketEntryApplication extends ActionDefinition<submitMarketEntryApplication.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitMarketEntryApplication';
-    description: 'Creates a new market entry application record and initiates the compliance governor workflow for the applicant entity.';
-    displayName: 'Submit Market Entry Application';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-BRB concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      MarketEntryApplication: {
+      Iso3166BrbConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitMarketEntryApplication.ParamsDefinition;
-    rid: 'ri.action.submit-market-entry-application';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-market-entry-application';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: submitMarketEntryApplication.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'submitMarketEntryApplication';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'submit-market-entry-application';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitMarketEntryApplication: submitMarketEntryApplication = {
-  apiName: 'submitMarketEntryApplication',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'submit-market-entry-application',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

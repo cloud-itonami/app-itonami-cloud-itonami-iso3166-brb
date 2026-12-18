@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryApplication } from './MarketEntryApplication.js';
+import type { Iso3166BrbConceptNode } from './Iso3166BrbConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceGovernorPhase {
+export namespace Iso3166BrbCrosswalkEdge {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'phaseId'
-    | 'phaseName'
-    | 'retryCount'
-    | 'startedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly trackedApplications: MarketEntryApplication.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166BrbConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace ComplianceGovernorPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'MappingRelation'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetryCount'
+     *   display name: 'TargetConceptCode'
      */
-    readonly retryCount: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ComplianceGovernorPhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceGovernorPhase, ComplianceGovernorPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BrbCrosswalkEdge, Iso3166BrbCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernorPhase.Props = keyof ComplianceGovernorPhase.Props,
-  > = $Osdk.Instance<ComplianceGovernorPhase, OPTIONS, K>;
+    K extends keyof Iso3166BrbCrosswalkEdge.Props = keyof Iso3166BrbCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166BrbCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernorPhase.Props = keyof ComplianceGovernorPhase.Props,
+    K extends keyof Iso3166BrbCrosswalkEdge.Props = keyof Iso3166BrbCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceGovernorPhase extends $ObjectTypeDefinition {
+export interface Iso3166BrbCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceGovernorPhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Iso3166BrbCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceGovernorPhase.ObjectSet;
-    props: ComplianceGovernorPhase.Props;
-    linksType: ComplianceGovernorPhase.Links;
-    strictProps: ComplianceGovernorPhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'ComplianceGovernorPhase';
-    description: 'A phase in the market-entry compliance governor workflow, tracking progression through registry, statute, and procurement validation stages.';
-    displayName: 'Compliance Governor Phase';
+    objectSet: Iso3166BrbCrosswalkEdge.ObjectSet;
+    props: Iso3166BrbCrosswalkEdge.Props;
+    linksType: Iso3166BrbCrosswalkEdge.Links;
+    strictProps: Iso3166BrbCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166BrbCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-BRB concepts to external registries.';
+    displayName: 'ISO3166-BRB Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,42 @@ export interface ComplianceGovernorPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedApplications: $ObjectMetadata.Link<MarketEntryApplication, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166BrbConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface ComplianceGovernorPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'MappingRelation'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetryCount'
+       *   display name: 'TargetConceptCode'
        */
-      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ComplianceGovernorPhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceGovernorPhase';
+    rid: 'ri.Iso3166BrbCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceGovernorPhase = {
+export const Iso3166BrbCrosswalkEdge = {
   type: 'object',
-  apiName: 'ComplianceGovernorPhase',
+  apiName: 'Iso3166BrbCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceGovernorPhase',
+    rid: 'ri.Iso3166BrbCrosswalkEdge',
   },
-} satisfies ComplianceGovernorPhase & { internalDoNotUseMetadata: { rid: string } } as ComplianceGovernorPhase;
+} satisfies Iso3166BrbCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166BrbCrosswalkEdge;
